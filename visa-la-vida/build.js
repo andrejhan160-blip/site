@@ -55,6 +55,7 @@ const SEGMENTS = {
     ],
     ctaLabel: 'Получить план + проверить свой кейс',
     ctaNote: 'План получения ВНЖ Испании 2026: требования, документы, расходы и сроки',
+    heroVideoId: null,
     heroPosition: '50% 50%',
     heroAlt: 'Специалист Visa la Vida на террасе с видом на средиземноморское побережье Испании',
     heroCaption: 'ВНЖ Испании на 3 года',
@@ -88,6 +89,7 @@ const SEGMENTS = {
     ],
     ctaLabel: 'Получить план оформления ВНЖ',
     ctaNote: 'Покажем требования 2026 года, документы, расходы и предварительно проверим ваш бизнес-кейс.',
+    heroVideoId: null,
     heroPosition: '50% 50%',
     heroAlt: 'Специалист Visa la Vida за работой в светлом интерьере',
     heroCaption: 'Бизнес остаётся — меняется страна',
@@ -122,6 +124,7 @@ const SEGMENTS = {
     ],
     ctaLabel: 'Проверить возможность оформления',
     ctaNote: 'Разберём вашу ситуацию и определим, какой вариант ВНЖ Испании подходит именно вам.',
+    heroVideoId: null,
     heroPosition: '50% 50%',
     heroAlt: 'Специалист Visa la Vida на фоне жилого района на побережье Испании',
     heroCaption: 'Европейский статус без паузы',
@@ -353,29 +356,62 @@ function scripts(page) {
 
 /* ------------------------------------------------------------ sections -- */
 
+/* Click-to-load video. The YouTube iframe is injected only once someone
+   presses play, so no third-party frame loads for a visitor who never
+   watches, and nothing from Google touches the page before consent. */
+function videoFacade(opts) {
+  return `<button type="button" class="video-facade" data-video="${esc(opts.videoId)}" data-video-place="${esc(opts.place)}"
+            aria-label="Смотреть видео о ВНЖ Испании">
+          <span class="video-facade__play" aria-hidden="true">${SVG.play}</span>
+          ${opts.overlays || ''}
+        </button>`;
+}
+
+/* What the first screen leads with: the video when a segment has one, its
+   photo otherwise, and the permit card as the last resort. Section two
+   shows the card unless the hero has already used it. */
+function heroKind(seg) {
+  if (seg.heroVideoId || CFG.videoId) return 'video';
+  return heroPhoto(seg) ? 'photo' : 'card';
+}
+
 function heroSection(seg, page) {
   const base = page.depth ? '..' : '.';
   const photo = heroPhoto(seg);
-  const art = photo
-    ? `<div class="hero__frame"><picture>
+  const kind = heroKind(seg);
+
+  const overlays = `<span class="hero__badge">95% одобрений</span>
+        <span class="hero__caption">${SVG.seal}${esc(seg.heroCaption)}</span>`;
+
+  let art;
+  if (kind === 'video') {
+    /* The badges live inside the facade so the player replaces them along
+       with it — outside, they would sit on top of a playing video. */
+    art = `<div class="hero__video">
+          ${videoFacade({ videoId: seg.heroVideoId || CFG.videoId, place: 'hero', overlays })}
+        </div>`;
+  } else if (photo) {
+    art = `<div class="hero__frame"><picture>
             ${photo.webp ? `<source srcset="${base}/${photo.webp}" type="image/webp">` : ''}
             <img src="${base}/${photo.jpg}" alt="${esc(seg.heroAlt)}" fetchpriority="high" decoding="async" width="560" height="700" style="object-position:${esc(seg.heroPosition || '50% 50%')}">
-          </picture></div>`
-    : `<picture>
+          </picture></div>
+        ${overlays}`;
+  } else {
+    art = `<picture>
           <source srcset="${base}/assets/card.webp" type="image/webp">
           <img class="hero__card" src="${base}/assets/card.png" alt="Permiso de residencia España — карта ВНЖ Испании" fetchpriority="high" decoding="async" width="1100" height="825">
-        </picture>`;
+        </picture>
+        ${overlays}`;
+  }
 
   return `<section class="hero">
       ${eyebrow(seg.eyebrow, true)}
       <h1 class="h-display hero__h1">${esc(seg.headline)}</h1>
       <p class="hero__sub">${esc(seg.subPre)}<strong>${esc(seg.subStrong)}</strong>${esc(seg.subPost)}</p>
 
-      <div class="hero__art">
+      <div class="hero__art${kind === 'video' ? ' hero__art--video' : ''}">
         <div class="hero__glow" aria-hidden="true"></div>
         ${art}
-        <div class="hero__badge">95% одобрений</div>
-        <div class="hero__caption">${SVG.seal}${esc(seg.heroCaption)}</div>
       </div>
 
       <ul class="bullets" data-reveal>
@@ -412,9 +448,9 @@ function perksSection() {
 
 function stepsSection(seg, page) {
   const base = page.depth ? '..' : '.';
-  /* The permit artwork is the hero on segments without a photo, so showing
-     it again here would just repeat the same image down one page. */
-  const repeated = !heroPhoto(seg);
+  /* Showing the permit artwork here as well as in the hero would just
+     repeat one image down a single page. */
+  const repeated = heroKind(seg) === 'card';
   const art = repeated ? '' : `<div class="steps__art" data-reveal>
           <div class="glow" aria-hidden="true"></div>
           <picture>
@@ -502,7 +538,11 @@ function landingPage(seg, opts) {
     ogTitle: seg.title,
     description: seg.description,
     og: seg.key,
-    preload: (heroPhoto(seg) || {}).webp || (heroPhoto(seg) || {}).jpg || 'assets/card.webp'
+    /* Only whatever the hero actually paints. The video facade paints no
+       image at all, so preloading one would be a download nobody uses. */
+    preload: heroKind(seg) === 'video'
+      ? null
+      : (heroPhoto(seg) || {}).webp || (heroPhoto(seg) || {}).jpg || 'assets/card.webp'
   };
 
   /* Product schema is wrong for a service; Service + a local Organization
@@ -564,9 +604,7 @@ function thanksPage() {
       <div class="thanks__video">
         <div class="glow" aria-hidden="true"></div>
         <div class="thanks__frame">
-          <button type="button" class="video-facade" id="video-facade" aria-label="Смотреть видео о ВНЖ Испании">
-            <span class="video-facade__play">${SVG.play}</span>
-          </button>
+          ${videoFacade({ videoId: CFG.videoId || '', place: 'thanks' })}
         </div>
       </div>
 

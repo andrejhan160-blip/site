@@ -590,18 +590,29 @@
     push('thank_you_view', {});
     fbqCustom('ThankYouView', { segment: CFG.segment });
 
-    var facade = $('#video-facade');
-    if (!facade) return;
-    facade.addEventListener('click', function () {
-      var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + CFG.videoId + '?autoplay=1&rel=0';
-      frame.title = 'Видео о ВНЖ Испании';
-      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'origin';
-      facade.replaceWith(frame);
-      push('video_play', {});
-      fbqCustom('VideoPlay', { segment: CFG.segment });
+  }
+
+  /* ------------------------------------------------------------ video -- */
+  /* Every click-to-load player on the page, hero and thank-you alike. The
+     YouTube frame is created on click and never before, so a visitor who
+     does not press play never loads a third-party frame at all. */
+
+  function initVideos() {
+    $$('.video-facade[data-video]').forEach(function (facade) {
+      facade.addEventListener('click', function () {
+        var id = facade.getAttribute('data-video');
+        var place = facade.getAttribute('data-video-place') || 'page';
+        if (!id) return;
+        var frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+        frame.title = 'Видео о ВНЖ Испании';
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'origin';
+        facade.replaceWith(frame);
+        push('video_play', { place: place });
+        fbqCustom('VideoPlay', { segment: CFG.segment, place: place });
+      });
     });
   }
 
@@ -612,6 +623,7 @@
     initReveals();
     initModal();
     initMessengers();
+    initVideos();
     initThanks();
     push('page_view', { page: CFG.page });
   }
