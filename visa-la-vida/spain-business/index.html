@@ -468,6 +468,37 @@ main { flex: 1; position: relative; }
    box is shorter and the photo's negative left inset would be clipped here. */
 .hero__art--video .hero__badge { top: 12px; left: 12px; }
 .hero__art--video .hero__caption { bottom: 12px; }
+/* With autoplay the chips outlive the facade and sit over the running
+   player, so they must not swallow clicks meant for it. */
+.hero__stickers { position: absolute; inset: 0; pointer-events: none; }
+
+.video-unmute {
+  /* Top right: the bottom centre already belongs to the caption chip, and
+     the two collided on a phone. */
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--cta-top), var(--acc-d));
+  color: var(--on-acc);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .5);
+  transition: transform .25s ease;
+}
+.video-unmute:hover { transform: translateY(-2px); }
+.video-unmute[hidden] { display: none; }
+@media (max-width: 420px) {
+  .video-unmute { right: 8px; top: 8px; padding: 8px 12px; font-size: 12.5px; }
+}
 
 .bullets {
   list-style: none;
@@ -982,12 +1013,16 @@ main { flex: 1; position: relative; }
       <div class="hero__art hero__art--video">
         <div class="hero__glow" aria-hidden="true"></div>
         <div class="hero__video">
-          <button type="button" class="video-facade" data-video="zmzZJdsweP4" data-video-place="hero"
+          <button type="button" class="video-facade" data-video="zmzZJdsweP4" data-video-place="hero" data-video-autoplay="1"
             aria-label="Смотреть видео о ВНЖ Испании">
           <span class="video-facade__play" aria-hidden="true"><svg width="26" height="28" viewBox="0 0 26 28" fill="none" aria-hidden="true"><path d="M24 12.3a2 2 0 010 3.4L4 27.5A2 2 0 011 25.8V2.2A2 2 0 014 .5l20 11.8z" fill="var(--on-acc)"/></svg></span>
-          <span class="hero__badge">95% одобрений</span>
-        <span class="hero__caption"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.3 2.1 3.1-.4.9 3 2.7 1.6-1.4 2.8 1.4 2.8-2.7 1.6-.9 3-3.1-.4L12 22l-2.3-2.1-3.1.4-.9-3L3 15.7l1.4-2.8L3 10.1l2.7-1.6.9-3 3.1.4L12 2z" fill="var(--acc)"/><path d="M8.6 12.3l2.3 2.3 4.5-4.7" stroke="var(--on-acc)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Бизнес остаётся — меняется страна</span>
+          
         </button>
+          <div class="hero__stickers"><span class="hero__badge">95% одобрений</span>
+        <span class="hero__caption"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.3 2.1 3.1-.4.9 3 2.7 1.6-1.4 2.8 1.4 2.8-2.7 1.6-.9 3-3.1-.4L12 22l-2.3-2.1-3.1.4-.9-3L3 15.7l1.4-2.8L3 10.1l2.7-1.6.9-3 3.1.4L12 2z" fill="var(--acc)"/><path d="M8.6 12.3l2.3 2.3 4.5-4.7" stroke="var(--on-acc)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Бизнес остаётся — меняется страна</span></div>
+          <button type="button" class="video-unmute" data-video-unmute hidden>
+            <svg width="17" height="15" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M11 2L5.5 6.5H2v9h3.5L11 20V2z" fill="currentColor"/><path d="M15.5 7.5a5 5 0 010 7M18.5 4.5a9 9 0 010 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Включить звук</span>
+          </button>
         </div>
       </div>
 
@@ -1135,7 +1170,7 @@ main { flex: 1; position: relative; }
       <button type="button" class="consent__btn consent__btn--primary" id="consent-accept">Принять</button>
     </div>
   </div>
-  <script>window.VLV = {"page":"landing","segment":"business","thanksUrl":"../thank-you/","telegram":"https://t.me/servis_vnj","whatsapp":"https://wa.me/34633791850","leadEndpoint":"","formsubmitEmail":"evgeniqstart@gmail.com","capiWebhook":"","geoCountryUrl":"","videoId":"zmzZJdsweP4","submitLabel":"Получить план"};</script>
+  <script>window.VLV = {"page":"landing","segment":"business","thanksUrl":"../thank-you/","telegram":"https://t.me/servis_vnj","whatsapp":"https://wa.me/34633791850","leadEndpoint":"","formsubmitEmail":"evgeniqstart@gmail.com","capiWebhook":"","geoCountryUrl":"","videoId":"zmzZJdsweP4","origin":"https://visalavida.pro","submitLabel":"Получить план"};</script>
   <script src="../assets/site.js" defer></script>
 </body>
 </html>

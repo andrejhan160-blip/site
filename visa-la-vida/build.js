@@ -190,6 +190,7 @@ const SVG = {
   tick: '<svg width="11" height="9" viewBox="0 0 11 9" fill="none" aria-hidden="true"><path d="M1 4.6L4.1 7.6L10 1.4" stroke="var(--on-acc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   seal: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.3 2.1 3.1-.4.9 3 2.7 1.6-1.4 2.8 1.4 2.8-2.7 1.6-.9 3-3.1-.4L12 22l-2.3-2.1-3.1.4-.9-3L3 15.7l1.4-2.8L3 10.1l2.7-1.6.9-3 3.1.4L12 2z" fill="var(--acc)"/><path d="M8.6 12.3l2.3 2.3 4.5-4.7" stroke="var(--on-acc)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   shield: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.8 12l2.2 2.2 4.2-4.4" stroke="var(--acc)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  sound: '<svg width="17" height="15" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M11 2L5.5 6.5H2v9h3.5L11 20V2z" fill="currentColor"/><path d="M15.5 7.5a5 5 0 010 7M18.5 4.5a9 9 0 010 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   play: '<svg width="26" height="28" viewBox="0 0 26 28" fill="none" aria-hidden="true"><path d="M24 12.3a2 2 0 010 3.4L4 27.5A2 2 0 011 25.8V2.2A2 2 0 014 .5l20 11.8z" fill="var(--on-acc)"/></svg>'
 };
 
@@ -344,6 +345,9 @@ function scripts(page) {
     capiWebhook: INT.capiWebhook || '',
     geoCountryUrl: INT.geoCountryUrl || '',
     videoId: CFG.videoId || '',
+    /* postMessage to the player needs the page's own origin, and it must be
+       the real deployed one — a guess would have the command rejected. */
+    origin: ORIGIN_SET ? ORIGIN : '',
     submitLabel: 'Получить план'
   };
   return `${consentBar(page)}
@@ -360,7 +364,7 @@ function scripts(page) {
    presses play, so no third-party frame loads for a visitor who never
    watches, and nothing from Google touches the page before consent. */
 function videoFacade(opts) {
-  return `<button type="button" class="video-facade" data-video="${esc(opts.videoId)}" data-video-place="${esc(opts.place)}"
+  return `<button type="button" class="video-facade" data-video="${esc(opts.videoId)}" data-video-place="${esc(opts.place)}"${opts.autoplay ? ' data-video-autoplay="1"' : ''}
             aria-label="Смотреть видео о ВНЖ Испании">
           <span class="video-facade__play" aria-hidden="true">${SVG.play}</span>
           ${opts.overlays || ''}
@@ -383,12 +387,20 @@ function heroSection(seg, page) {
   const overlays = `<span class="hero__badge">95% одобрений</span>
         <span class="hero__caption">${SVG.seal}${esc(seg.heroCaption)}</span>`;
 
+  const autoplay = kind === 'video' && CFG.videoAutoplay !== false;
+
   let art;
   if (kind === 'video') {
-    /* The badges live inside the facade so the player replaces them along
-       with it — outside, they would sit on top of a playing video. */
+    /* Without autoplay the badges live inside the facade, so the player
+       replaces them along with it. With autoplay the facade is gone almost
+       immediately, so they sit outside it instead and stay — click-through
+       is handed back to the player by pointer-events in the stylesheet. */
     art = `<div class="hero__video">
-          ${videoFacade({ videoId: seg.heroVideoId || CFG.videoId, place: 'hero', overlays })}
+          ${videoFacade({ videoId: seg.heroVideoId || CFG.videoId, place: 'hero', autoplay, overlays: autoplay ? '' : overlays })}
+          ${autoplay ? `<div class="hero__stickers">${overlays}</div>
+          <button type="button" class="video-unmute" data-video-unmute hidden>
+            ${SVG.sound}<span>Включить звук</span>
+          </button>` : ''}
         </div>`;
   } else if (photo) {
     art = `<div class="hero__frame"><picture>

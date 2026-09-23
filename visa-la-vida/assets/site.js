@@ -594,25 +594,100 @@
 
   /* ------------------------------------------------------------ video -- */
   /* Every click-to-load player on the page, hero and thank-you alike. The
-     YouTube frame is created on click and never before, so a visitor who
-     does not press play never loads a third-party frame at all. */
+     YouTube frame is created on click — or, where the hero is set to
+     autoplay, once the first screen has painted — and never earlier, so a
+     visitor who does not watch never loads a third-party frame at all. */
+
+  var YT_ORIGIN = 'https://www.youtube-nocookie.com';
+
+  /* Commands to an embedded player without pulling in YouTube's iframe API
+     script: enablejsapi=1 makes the frame accept exactly this message
+     shape. Addressed to the player's origin rather than '*', so the command
+     is not broadcast to whatever else might be listening. */
+  function command(frame, func, args) {
+    try {
+      frame.contentWindow.postMessage(
+        JSON.stringify({ event: 'command', func: func, args: args || [] }), YT_ORIGIN);
+    } catch (e) { /* frame gone or not ready */ }
+  }
+
+  function mountPlayer(facade, muted) {
+    var id = facade.getAttribute('data-video');
+    var place = facade.getAttribute('data-video-place') || 'page';
+    if (!id) return null;
+
+    /* playsinline matters most on iOS: without it Safari throws the video
+       fullscreen the moment it starts, which for an autoplaying hero means
+       hijacking the screen of someone who only opened the page. */
+    var params = ['autoplay=1', 'rel=0', 'playsinline=1', 'enablejsapi=1'];
+    if (muted) params.push('mute=1');
+    if (CFG.origin) params.push('origin=' + encodeURIComponent(CFG.origin));
+
+    var frame = document.createElement('iframe');
+    frame.src = YT_ORIGIN + '/embed/' + encodeURIComponent(id) + '?' + params.join('&');
+    frame.title = 'Видео о ВНЖ Испании';
+    frame.allow = 'autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'origin';
+    facade.replaceWith(frame);
+
+    push('video_play', { place: place, muted: !!muted });
+    fbqCustom('VideoPlay', { segment: CFG.segment, place: place, muted: !!muted });
+    return { frame: frame, place: place };
+  }
+
+  /* Autoplay is only ever allowed muted — every current browser blocks it
+     with sound and no embed parameter changes that — so the player starts
+     silent and this offers the one tap that turns the sound on. */
+  function offerUnmute(player, scope) {
+    var btn = scope.querySelector('[data-video-unmute]');
+    if (!btn) return;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      command(player.frame, 'unMute');
+      command(player.frame, 'setVolume', [100]);
+      command(player.frame, 'playVideo');
+      /* The player ignores commands until it has finished booting; one
+         repeat covers a frame that was not listening yet. */
+      window.setTimeout(function () {
+        command(player.frame, 'unMute');
+        command(player.frame, 'playVideo');
+      }, 400);
+      btn.hidden = true;
+      push('video_unmute', { place: player.place });
+      fbqCustom('VideoUnmute', { segment: CFG.segment, place: player.place });
+    });
+  }
+
+  function consentDenied() {
+    try { return localStorage.getItem('vlv_consent') === 'denied'; } catch (e) { return false; }
+  }
 
   function initVideos() {
     $$('.video-facade[data-video]').forEach(function (facade) {
+      var scope = facade.parentNode;
+
       facade.addEventListener('click', function () {
-        var id = facade.getAttribute('data-video');
-        var place = facade.getAttribute('data-video-place') || 'page';
-        if (!id) return;
-        var frame = document.createElement('iframe');
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
-        frame.title = 'Видео о ВНЖ Испании';
-        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        frame.allowFullscreen = true;
-        frame.referrerPolicy = 'origin';
-        facade.replaceWith(frame);
-        push('video_play', { place: place });
-        fbqCustom('VideoPlay', { segment: CFG.segment, place: place });
+        if (mountPlayer(facade, false)) {
+          var btn = scope.querySelector('[data-video-unmute]');
+          if (btn) btn.hidden = true; // started by hand, so already audible
+        }
       });
+
+      if (facade.getAttribute('data-video-autoplay') !== '1') return;
+      /* Someone who pressed «Отклонить» gets no third-party frame loaded on
+         their behalf; they can still start it themselves. */
+      if (consentDenied()) return;
+
+      /* Let the first screen paint before a third-party player competes for
+         the connection — the headline and the CTA matter more than a video
+         that starts a beat later. */
+      var start = function () {
+        var player = mountPlayer(facade, true);
+        if (player) offerUnmute(player, scope);
+      };
+      if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 1500 });
+      else window.setTimeout(start, 600);
     });
   }
 
