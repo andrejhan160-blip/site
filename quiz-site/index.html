@@ -165,6 +165,7 @@ input.in:focus{outline:none;border-color:#7F4FD0;box-shadow:0 0 0 3px rgba(127,7
 <!-- 3. Форма контактов -->
 <section class="screen glass card" id="s4" style="align-items:stretch;gap:36px">
 <form class="col" id="leadForm" novalidate style="flex:1 1 500px;gap:20px">
+<input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <h2>Ваша подборка новогодних подарков <span class="grad">почти готова!</span> 🎁</h2>
 <p class="muted">Укажите, куда отправить персональную подборку.</p>
 <ul class="checks one">
@@ -215,7 +216,7 @@ input.in:focus{outline:none;border-color:#7F4FD0;box-shadow:0 0 0 3px rgba(127,7
 /* ===== НАСТРОЙКИ ===== */
 var SHOP_URL = 'https://pocherkkryma.com';   // куда перейти после заявки
 var REDIRECT_SECONDS = 5;                     // через сколько секунд
-var FORM_ENDPOINT = '';                       // адрес приёма заявок (CRM / вебхук / php-скрипт). Пусто — заявка никуда не отправляется
+var FORM_ENDPOINT = 'lead.php';               // обработчик заявок (lead.php рядом с index.html)
 /* ===================== */
 
 var state = { step: 0, who: '', gift: '', city: '', channel: 'WhatsApp' };
@@ -280,7 +281,7 @@ $('leadForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var name = $('nm').value.trim(), phone = $('ph').value.trim();
   if (!name || phone.replace(/\D/g, '').length < 11 || !$('ok').checked) { $('leadErr').classList.add('on'); return; }
-  var lead = { name: name, phone: phone, channel: state.channel, who: state.who, gift: state.gift, city: state.city, page: location.href, date: new Date().toISOString() };
+  var lead = { name: name, phone: phone, channel: state.channel, who: state.who, gift: state.gift, city: state.city, website: $('website').value, page: location.href, date: new Date().toISOString() };
   if (FORM_ENDPOINT) {
     try { fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true }); } catch (err) {}
   }
