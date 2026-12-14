@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний подарок из Крыма — подбор за 30 секунд | Почерк Крыма</title>
+<meta name="description" content="Подберите авторский плед или пазл с любимыми уголками Крыма за 30 секунд. Уникальные иллюстрации, доставка по всей России.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Manrope,system-ui,sans-serif;color:#2B2A35;background:#F7FBFE;-webkit-font-smoothing:antialiased}
+.page{position:relative;overflow:hidden;min-height:100vh;background:linear-gradient(180deg,#A9D4F0 0px,#D3EAF8 360px,#EEF7FC 760px,#F7FBFE 1100px)}
+.cloud{position:absolute;border-radius:50%;background:#fff;pointer-events:none}
+.c1{top:-80px;left:-140px;width:620px;height:260px;filter:blur(46px);opacity:.85}
+.c2{top:40px;right:-160px;width:700px;height:280px;filter:blur(54px);opacity:.75}
+.c3{top:380px;left:30%;width:520px;height:200px;filter:blur(60px);opacity:.55}
+.wrap{position:relative;max-width:1200px;margin:0 auto;padding:22px 24px 64px;display:flex;flex-direction:column;gap:28px}
+.glass{background:rgba(255,255,255,.58);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:2px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:0 30px 60px rgba(60,90,130,.14)}
+.serif{font-family:Lora,Georgia,serif}
+.grad{background:linear-gradient(90deg,#3E1B5B 0%,#7F4FD0 55%,#3E1B5B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.glass{border-radius:20px;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;font-family:Lora,Georgia,serif;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.hmeta{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:#4A4958}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3FB57A;margin-right:8px;vertical-align:middle}
+.screen{display:flex}.screen:not(.on){display:none!important}
+h1{margin:0;text-align:center;font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;display:flex;flex-direction:column;align-items:center;gap:4px}
+h1 .sm{font-size:clamp(26px,3.4vw,44px);color:#3B3A48}
+h1 .big{font-size:clamp(42px,7.6vw,104px);letter-spacing:-.01em}
+h2{margin:0;font-family:Lora,Georgia,serif;font-weight:600;letter-spacing:-.005em;font-size:clamp(26px,3vw,38px);line-height:1.2;color:#2B2A35}
+.card{padding:clamp(22px,3.4vw,40px);display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.col{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.lead{margin:0;font-family:Lora,Georgia,serif;font-size:clamp(22px,2.2vw,28px);font-weight:600;line-height:1.3}
+ul.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 20px}
+ul.checks.one{display:flex;flex-direction:column;gap:10px}
+ul.checks li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45;font-weight:500}
+ul.checks li::before{content:"";flex:none;width:14px;height:14px;margin-top:4px;border:2px solid #7F4FD0;border-radius:50%}
+.note{margin:0;padding:14px 18px;border-radius:16px;background:rgba(241,232,253,.8);font-size:15px;line-height:1.5;color:#3B3A48}
+.note b{font-weight:600;color:#4E2A92}
+.btn{position:relative;overflow:hidden;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:12px 30px;max-width:100%;border:0;border-radius:14px;background:linear-gradient(180deg,#A57CEB 0%,#6E3FC4 100%);color:#fff;font-family:inherit;font-size:18px;font-weight:600;letter-spacing:.01em;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 0 #4E2A92,0 14px 30px rgba(110,63,196,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 0 #4E2A92,0 8px 18px rgba(110,63,196,.3)}
+.btn.full{align-self:stretch}
+@keyframes blade{0%{transform:translateX(-200%) skewX(-28deg)}22%,100%{transform:translateX(1100%) skewX(-28deg)}}
+.btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:9%;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.85) 42%,#fff 50%,rgba(255,255,255,.85) 58%,rgba(255,255,255,0) 100%);animation:blade 2.8s cubic-bezier(.7,0,.3,1) infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.btn::after{display:none}}
+.mosaic{flex:1 1 400px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mosaic img,.ph{width:100%;object-fit:cover;display:block;border:3px solid #fff}
+.mosaic img{border-radius:18px;aspect-ratio:4/3}
+.mosaic img.wide{grid-column:1/3;aspect-ratio:16/9;border-radius:22px}
+.quiz{width:100%;max-width:900px;align-self:center;padding:clamp(24px,4vw,48px);flex-direction:column;gap:26px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qlabel{font-size:14px;font-weight:600;color:#4E2A92;letter-spacing:.08em;text-transform:uppercase}
+.link{min-height:44px;padding:0 12px;border:0;background:transparent;color:#4A4958;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.bars span{height:5px;border-radius:3px;background:rgba(127,79,208,.15)}
+.bars span.on{background:linear-gradient(90deg,#A57CEB,#6E3FC4)}
+.q{display:none;flex-direction:column;gap:22px}.q.on{display:flex}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.opt{min-height:64px;padding:14px 18px;border:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.72);border-radius:16px;color:#2B2A35;font-family:inherit;font-size:17px;font-weight:500;text-align:left;cursor:pointer;box-shadow:0 6px 16px rgba(60,90,130,.08);transition:border-color .15s,background .15s}
+.opt:hover,.opt.sel{border-color:#7F4FD0;background:#F1E8FD}
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.gift{padding:0;border:3px solid rgba(255,255,255,.95);background:rgba(255,255,255,.85);border-radius:20px;overflow:hidden;color:#2B2A35;font-family:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;box-shadow:0 10px 24px rgba(60,90,130,.1);transition:border-color .15s,transform .15s}
+.gift:hover,.gift.sel{border-color:#7F4FD0;transform:translateY(-2px)}
+.gift img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gift .t{padding:14px 16px 4px;font-size:17px;font-weight:500;line-height:1.3}
+.gift .p{padding:0 16px 16px;font-size:18px;font-weight:700;color:#5B30AE}
+.muted{margin:0;font-size:17px;line-height:1.5;color:#4A4958}
+label.l{font-size:14px;font-weight:600;color:#4A4958}
+input.in{min-height:58px;padding:0 18px;border:1.5px solid rgba(127,79,208,.25);border-radius:14px;background:rgba(255,255,255,.85);color:#2B2A35;font-family:inherit;font-size:17px;width:100%}
+input.in:focus{outline:none;border-color:#7F4FD0;box-shadow:0 0 0 3px rgba(127,79,208,.18)}
+.field{display:flex;flex-direction:column;gap:6px}
+.err{margin:0;font-size:14px;font-weight:600;color:#B3261E;display:none}.err.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:0 22px;border:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.72);border-radius:999px;color:#2B2A35;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.chip.sel{border-color:#7F4FD0;background:#F1E8FD}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:#4A4958;cursor:pointer}
+.consent input{width:20px;height:20px;margin:0;flex:none;accent-color:#6E3FC4}
+.consent a{color:#4E2A92}
+.side{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px;align-self:stretch}
+.side img{flex:1 1 auto;min-height:300px;border-radius:22px}
+.summary{background:rgba(241,232,253,.9);border-radius:18px;padding:16px 20px;font-size:15px;line-height:1.5;color:#3B3A48}
+.summary b{font-weight:600;color:#4E2A92}
+.okicon{width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,#A57CEB,#6E3FC4);display:flex;align-items:center;justify-content:center}
+.thanks-img{flex:1 1 380px;min-width:0;width:100%;aspect-ratio:1/1;max-height:500px;border-radius:24px}
+.status{margin:0;padding:12px 16px;border-radius:14px;background:rgba(241,232,253,.9);font-size:15px;line-height:1.5;color:#4E2A92;font-weight:500}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="cloud c1" aria-hidden="true"></div><div class="cloud c2" aria-hidden="true"></div><div class="cloud c3" aria-hidden="true"></div>
+<div class="wrap">
+
+<header class="glass">
+<div class="brand">
+<svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 23c5-6 9-9 14-9s9 3 14 9" stroke="#3E1B5B" stroke-width="2" stroke-linecap="round"/><path d="M3 28c5-4 9-6 14-6s9 2 14 6" stroke="#7F4FD0" stroke-width="2" stroke-linecap="round"/><path d="M17 4l1.6 3.6L22 9l-3.4 1.4L17 14l-1.6-3.6L12 9l3.4-1.4z" fill="#7F4FD0"/></svg>
+Почерк Крыма
+</div>
+<div class="hmeta"><span>Авторские пледы и пазлы</span><span><span class="dot" aria-hidden="true"></span>Доставка по всей России</span></div>
+</header>
+
+<!-- 1. Первый экран -->
+<section class="screen on" id="s0" style="flex-direction:column;gap:32px">
+<h1><span class="sm">Ищете необычный подарок</span><span class="big grad">на Новый год</span><span class="sm">для близких?</span></h1>
+<div class="glass card">
+<div class="col">
+<p class="lead">Подберите авторский плед или пазл с <span class="grad">любимыми уголками Крыма</span> за 30 секунд</p>
+<ul class="checks">
+<li>Уникальные авторские иллюстрации</li>
+<li>Оригинальные подарки для всей семьи</li>
+<li>Стоимость от 4 600 ₽</li>
+<li>Доставка по всей России</li>
+</ul>
+<p class="note">🎁 <b>Ответьте на 3 простых вопроса</b> и получите персональную подборку подарков с фотографиями, ценами и сроками доставки.</p>
+<button type="button" class="btn" data-go="1">Подобрать подарок за 30 секунд →</button>
+</div>
+<div class="mosaic">
+<img class="wide" src="images/hero-woman-tree.jpg" alt="Девушка у ёлки под новогодним пледом">
+<img src="images/hero-dog.jpg" alt="Плед «Заснеженный замок мечты»" loading="lazy">
+<img src="images/puzzle-ny.jpg" alt="Деревянный пазл «Крым. Новый год»" loading="lazy">
+</div>
+</div>
+</section>
+
+<!-- 2. Вопросы -->
+<section class="screen glass quiz" id="quiz">
+<div>
+<div class="qtop"><span class="qlabel">Вопрос №<span id="qnum">1</span> из 3</span><button type="button" class="link" id="back">← Назад</button></div>
+<div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
+</div>
+
+<div class="q" id="q1">
+<h2>Для кого вы выбираете <span class="grad">новогодний подарок?</span></h2>
+<div class="opts" data-field="who">
+<button type="button" class="opt">Для родителей</button>
+<button type="button" class="opt">Для любимого человека</button>
+<button type="button" class="opt">Для друзей</button>
+<button type="button" class="opt">Для ребёнка</button>
+<button type="button" class="opt">Для себя</button>
+<button type="button" class="opt">Для всей семьи</button>
+</div>
+</div>
+
+<div class="q" id="q2">
+<h2>Какой подарок вам <span class="grad">нравится больше?</span></h2>
+<div class="gifts" data-field="gift">
+<button type="button" class="gift" data-value="Уютный плед с видами Крыма"><img src="images/plaid-winter.jpg" alt="" loading="lazy"><span class="t">Уютный плед с видами Крыма</span><span class="p">5 500 ₽</span></button>
+<button type="button" class="gift" data-value="Авторский новогодний пазл"><img src="images/puzzle-ny.jpg" alt="" loading="lazy"><span class="t">Авторский новогодний пазл</span><span class="p">4 600 ₽</span></button>
+<button type="button" class="gift" data-value="Хочу посмотреть все варианты"><img src="images/advent.jpg" alt="" loading="lazy"><span class="t">Хочу посмотреть все варианты</span><span class="p">Пледы, пазлы, наборы</span></button>
+</div>
+</div>
+
+<div class="q" id="q3" style="gap:18px">
+<h2>В какой город необходимо <span class="grad">доставить подарок?</span></h2>
+<p class="muted">Укажите город, чтобы мы могли рассчитать стоимость и сроки доставки.</p>
+<label class="l" for="city">Город доставки</label>
+<input class="in" id="city" type="text" placeholder="Введите название города" autocomplete="address-level2">
+<p class="err" id="cityErr">Пожалуйста, укажите город</p>
+<button type="button" class="btn" id="toLead">Получить подборку →</button>
+</div>
+</section>
+
+<!-- 3. Форма контактов -->
+<section class="screen glass card" id="s4" style="align-items:stretch;gap:36px">
+<form class="col" id="leadForm" novalidate style="flex:1 1 500px;gap:20px">
+<h2>Ваша подборка новогодних подарков <span class="grad">почти готова!</span> 🎁</h2>
+<p class="muted">Укажите, куда отправить персональную подборку.</p>
+<ul class="checks one">
+<li>Фотографии подходящих подарков</li>
+<li>Актуальные цены и наличие</li>
+<li>Стоимость и сроки доставки в ваш город</li>
+</ul>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:15px;font-weight:600">Как вам удобнее получить подборку?</span>
+<div class="chips" data-field="channel">
+<button type="button" class="chip sel">WhatsApp</button>
+<button type="button" class="chip">Telegram</button>
+<button type="button" class="chip">По телефону</button>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+<div class="field"><label class="l" for="nm">Ваше имя</label><input class="in" id="nm" name="name" type="text" placeholder="Ваше имя" autocomplete="name"></div>
+<div class="field"><label class="l" for="ph">Ваш номер телефона</label><input class="in" id="ph" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel"></div>
+</div>
+<label class="consent" for="ok"><input id="ok" type="checkbox"><span>Я согласен на обработку персональных данных в соответствии с <a href="https://pocherkkryma.ru/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
+<p class="err" id="leadErr">Заполните имя и телефон и отметьте согласие</p>
+<button type="submit" class="btn full" id="submitBtn">Получить подборку подарков →</button>
+</form>
+<div class="side">
+<img class="ph" src="images/plaid-kid.jpg" alt="Мама укрывает ребёнка пледом «Облачные сны»" loading="lazy">
+<div class="summary">Ваши ответы: <b id="summary"></b></div>
+</div>
+</section>
+
+<!-- 4. Спасибо -->
+<section class="screen glass card" id="s5" style="gap:40px">
+<div class="col" style="gap:18px">
+<div class="okicon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+<h2 style="font-size:clamp(32px,4vw,52px)">Спасибо! <span class="grad">Совсем скоро</span> вы получите свою подборку 🎁</h2>
+<p class="muted" style="font-size:18px">Мы получили ваши ответы и уже готовим подходящие варианты подарков.</p>
+<p class="muted" style="font-size:18px">Наш специалист свяжется с вами, уточнит наличие и расскажет о сроках доставки.</p>
+<p style="margin:0;font-size:16px;line-height:1.55;font-weight:500">А пока вы можете самостоятельно познакомиться с коллекцией «Почерк Крыма».</p>
+<p class="status" role="status">Через <span id="cd">5</span> сек. откроется витрина с подарками…</p>
+<a class="btn" id="shopLink" href="https://pocherkkryma.com">Перейти в каталог подарков →</a>
+</div>
+<img class="ph thanks-img" src="images/hero-family.jpg" alt="Семья на диване под пледом «Замок на мысе Ай-Тодор»" loading="lazy">
+</section>
+
+</div>
+</div>
+
+<script>
+/* ===== НАСТРОЙКИ ===== */
+var SHOP_URL = 'https://pocherkkryma.com';   // куда перейти после заявки
+var REDIRECT_SECONDS = 5;                     // через сколько секунд
+var FORM_ENDPOINT = '';                       // адрес приёма заявок (CRM / вебхук / php-скрипт). Пусто — заявка никуда не отправляется
+/* ===================== */
+
+var state = { step: 0, who: '', gift: '', city: '', channel: 'WhatsApp' };
+var $ = function (id) { return document.getElementById(id); };
+
+function show(step) {
+  state.step = step;
+  ['s0', 'quiz', 's4', 's5'].forEach(function (id) { $(id).classList.remove('on'); });
+  if (step === 0) $('s0').classList.add('on');
+  else if (step <= 3) {
+    $('quiz').classList.add('on');
+    $('qnum').textContent = step;
+    ['q1', 'q2', 'q3'].forEach(function (id, i) { $(id).classList.toggle('on', i + 1 === step); });
+    document.querySelectorAll('.bars span').forEach(function (b, i) { b.classList.toggle('on', i < step); });
+  } else if (step === 4) {
+    $('s4').classList.add('on');
+    $('summary').textContent = [state.who || 'для близких', state.gift || 'подарок на выбор', state.city ? 'доставка: ' + state.city : ''].filter(Boolean).join(' · ');
+  } else $('s5').classList.add('on');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.go); }); });
+$('back').addEventListener('click', function () { show(Math.max(0, state.step - 1)); });
+
+document.querySelectorAll('[data-field]').forEach(function (group) {
+  var field = group.dataset.field;
+  group.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      group.querySelectorAll('button').forEach(function (x) { x.classList.remove('sel'); });
+      b.classList.add('sel');
+      state[field] = b.dataset.value || b.textContent.trim();
+      if (field === 'who') setTimeout(function () { show(2); }, 180);
+      if (field === 'gift') setTimeout(function () { show(3); }, 180);
+    });
+  });
+});
+
+$('city').addEventListener('input', function () { $('cityErr').classList.remove('on'); });
+$('city').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('toLead').click(); });
+$('toLead').addEventListener('click', function () {
+  state.city = $('city').value.trim();
+  if (!state.city) { $('cityErr').classList.add('on'); $('city').focus(); return; }
+  show(4);
+});
+
+// маска телефона +7 (___) ___-__-__
+$('ph').addEventListener('input', function (e) {
+  var d = e.target.value.replace(/\D/g, '');
+  if (d[0] === '8') d = '7' + d.slice(1);
+  if (d && d[0] !== '7') d = '7' + d;
+  d = d.slice(0, 11);
+  var r = d ? '+7' : '';
+  if (d.length > 1) r += ' (' + d.slice(1, 4);
+  if (d.length >= 4) r += ') ' + d.slice(4, 7);
+  if (d.length >= 7) r += '-' + d.slice(7, 9);
+  if (d.length >= 9) r += '-' + d.slice(9, 11);
+  e.target.value = r;
+});
+['nm', 'ph', 'ok'].forEach(function (id) { $(id).addEventListener('input', function () { $('leadErr').classList.remove('on'); }); });
+
+$('leadForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var name = $('nm').value.trim(), phone = $('ph').value.trim();
+  if (!name || phone.replace(/\D/g, '').length < 11 || !$('ok').checked) { $('leadErr').classList.add('on'); return; }
+  var lead = { name: name, phone: phone, channel: state.channel, who: state.who, gift: state.gift, city: state.city, page: location.href, date: new Date().toISOString() };
+  if (FORM_ENDPOINT) {
+    try { fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true }); } catch (err) {}
+  }
+  if (window.ym && window.YM_ID) { try { ym(window.YM_ID, 'reachGoal', 'lead'); } catch (err) {} }
+  show(5);
+  var left = REDIRECT_SECONDS;
+  $('cd').textContent = left;
+  var t = setInterval(function () {
+    left -= 1;
+    $('cd').textContent = Math.max(left, 0);
+    if (left <= 0) { clearInterval(t); location.href = SHOP_URL; }
+  }, 1000);
+});
+$('shopLink').href = SHOP_URL;
+</script>
+</body>
+</html>
