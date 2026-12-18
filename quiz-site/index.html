@@ -87,6 +87,17 @@ input.in:focus{outline:none;border-color:#7F4FD0;box-shadow:0 0 0 3px rgba(127,7
 .thanks-img{flex:1 1 380px;min-width:0;width:100%;aspect-ratio:1/1;max-height:500px;border-radius:24px}
 .status{margin:0;padding:12px 16px;border-radius:14px;background:rgba(241,232,253,.9);font-size:15px;line-height:1.5;color:#4E2A92;font-weight:500}
 </style>
+<!-- Meta Pixel -->
+<script>
+var META_PIXEL_ID = ''; // номер пикселя Meta (тот же, что в meta-config.php), например '123456789012345'
+if (META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
+}
+function px(type, name, params, opts) { if (window.fbq) { try { fbq(type, name, params || {}, opts || {}); } catch (e) {} } }
+</script>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <div class="page">
@@ -238,7 +249,7 @@ function show(step) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.go); }); });
+document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { px('trackCustom', 'QuizStart'); show(+b.dataset.go); }); });
 $('back').addEventListener('click', function () { show(Math.max(0, state.step - 1)); });
 
 document.querySelectorAll('[data-field]').forEach(function (group) {
@@ -248,6 +259,7 @@ document.querySelectorAll('[data-field]').forEach(function (group) {
       group.querySelectorAll('button').forEach(function (x) { x.classList.remove('sel'); });
       b.classList.add('sel');
       state[field] = b.dataset.value || b.textContent.trim();
+      if (field === 'who' || field === 'gift') px('trackCustom', 'QuizAnswer', { question: field, answer: state[field] });
       if (field === 'who') setTimeout(function () { show(2); }, 180);
       if (field === 'gift') setTimeout(function () { show(3); }, 180);
     });
@@ -259,6 +271,7 @@ $('city').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('t
 $('toLead').addEventListener('click', function () {
   state.city = $('city').value.trim();
   if (!state.city) { $('cityErr').classList.add('on'); $('city').focus(); return; }
+  px('track', 'InitiateCheckout', { content_name: state.gift });
   show(4);
 });
 
@@ -281,11 +294,13 @@ $('leadForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var name = $('nm').value.trim(), phone = $('ph').value.trim();
   if (!name || phone.replace(/\D/g, '').length < 11 || !$('ok').checked) { $('leadErr').classList.add('on'); return; }
-  var lead = { name: name, phone: phone, channel: state.channel, who: state.who, gift: state.gift, city: state.city, website: $('website').value, page: location.href, date: new Date().toISOString() };
+  var eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+  var lead = { name: name, phone: phone, channel: state.channel, who: state.who, gift: state.gift, city: state.city, website: $('website').value, event_id: eventId, page: location.href, date: new Date().toISOString() };
   if (FORM_ENDPOINT) {
     try { fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true }); } catch (err) {}
   }
   if (window.ym && window.YM_ID) { try { ym(window.YM_ID, 'reachGoal', 'lead'); } catch (err) {} }
+  px('track', 'Lead', { content_name: state.gift, content_category: state.who }, { eventID: eventId });
   show(5);
   var left = REDIRECT_SECONDS;
   $('cd').textContent = left;

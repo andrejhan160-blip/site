@@ -62,6 +62,49 @@ $text = "🎁 Новая заявка с квиза «Почерк Крыма»\
 
 $sent = [];
 
+// 0. Meta Conversions API (настройки в meta-config.php)
+$META_PIXEL_ID = $META_ACCESS_TOKEN = $META_TEST_CODE = '';
+if (file_exists(__DIR__ . '/meta-config.php')) require __DIR__ . '/meta-config.php';
+if ($META_PIXEL_ID !== '' && $META_ACCESS_TOKEN !== '') {
+    $h = function ($v) { return $v === '' ? null : hash('sha256', mb_strtolower(trim($v), 'UTF-8')); };
+    $phoneNorm = preg_replace('/^8/', '7', $digits);
+    $firstName = preg_split('/\s+/u', $lead['name'])[0] ?? '';
+    $cityNorm  = preg_replace('/\s+/u', '', $lead['city']);
+    $userData = array_filter([
+        'ph' => [$h($phoneNorm)],
+        'fn' => $firstName !== '' ? [$h($firstName)] : null,
+        'ct' => $cityNorm !== '' ? [$h($cityNorm)] : null,
+        'country' => [$h('ru')],
+        'client_ip_address' => $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? null,
+        'client_user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? null,
+        'fbp' => $_COOKIE['_fbp'] ?? null,
+        'fbc' => $_COOKIE['_fbc'] ?? null,
+    ]);
+    if (isset($userData['client_ip_address'])) $userData['client_ip_address'] = trim(explode(',', $userData['client_ip_address'])[0]);
+    $event = [
+        'event_name' => 'Lead',
+        'event_time' => time(),
+        'event_id' => preg_replace('/[^a-zA-Z0-9_-]/', '', field($data, 'event_id', 64)),
+        'action_source' => 'website',
+        'event_source_url' => $lead['page'],
+        'user_data' => $userData,
+        'custom_data' => array_filter(['content_name' => $lead['gift'], 'content_category' => $lead['who']]),
+    ];
+    $body = ['data' => [$event]];
+    if ($META_TEST_CODE !== '') $body['test_event_code'] = $META_TEST_CODE;
+    $url = 'https://graph.facebook.com/v23.0/' . rawurlencode($META_PIXEL_ID) . '/events?access_token=' . rawurlencode($META_ACCESS_TOKEN);
+    $json = json_encode($body, JSON_UNESCAPED_UNICODE);
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $json, CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10]);
+        $res = curl_exec($ch);
+        curl_close($ch);
+    } else {
+        $res = @file_get_contents($url, false, stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\n", 'content' => $json, 'timeout' => 10]]));
+    }
+    $sent['meta'] = $res !== false && strpos((string)$res, 'events_received') !== false;
+}
+
 // 1. Почта
 if ($EMAIL_TO !== '') {
     $host    = preg_replace('/[^a-z0-9.\-]/i', '', $_SERVER['HTTP_HOST'] ?? 'site.ru');
